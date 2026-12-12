@@ -14,7 +14,7 @@ Every gap I know of. Where a gap touches a figure in RESULTS.md, it is also stat
 3. **Earlier held-out attempts exist** (A and B under the old pools, all failed on quota). They are kept in `runs/attempts/` and summarised in RESULTS.md; they are not in the main table because they ran a different pool.
 4. **A is "strongest in my pool", not a frontier model.** Gemini 3.1 Flash-Lite is the strongest model I could run at $0 with enough quota and a working endpoint on the day. Savings against it are not savings against what Copperline actually runs.
 5. **Turn cap of 60 for every configuration** (Harbor `max_turns`). A first try at 30 turns ended both finished A tasks at the cap (in `runs/attempts/`), so the cap was raised to 60 for all three before the final runs. Some tasks may need more; the cap is the same for A, B and Best.
-6. **The pacer adds waiting time** (≥5 s between requests, for free-tier per-minute limits) in all three configurations. It inflates wall-clock per task; per-call latency is measured from the moment the request is sent, after the wait.
+6. **The pacer adds waiting time** (≥6.5 s between requests, for free-tier per-minute limits; 5 s still hit Gemini's 15 requests/minute limit) in all three configurations. It inflates wall-clock per task; per-call latency is measured from the moment the request is sent, after the wait.
 7. **Free endpoints are not the reference prices.** We paid $0. Reference costs use published prices (Google's for Gemini; OpenRouter's paid Nemotron route for NVIDIA's free endpoint), checked 12 Dec 2026. NVIDIA's free endpoint may run a different quantisation or serving stack than a paid one.
 
 ## Plugin

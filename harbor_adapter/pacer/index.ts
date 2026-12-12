@@ -7,7 +7,7 @@ import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 export default function pacer(pi: ExtensionAPI) {
-	const gap = Number(process.env.PACER_MIN_GAP_MS ?? 5000);
+	const gap = Number(process.env.PACER_MIN_GAP_MS ?? 6500);
 	const dir = existsSync("/logs/agent") ? "/logs/agent" : null;
 	if (dir) mkdirSync(dir, { recursive: true });
 	let last = 0;
