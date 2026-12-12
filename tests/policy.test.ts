@@ -130,8 +130,8 @@ test("switch estimate follows the brief's worked example ratios", () => {
 
 test("compaction makes the cache cold", () => {
 	const now = 1_000_000;
-	const clock: CacheClock = { lastCallAt: { "google/gemini-3.5-flash": now - 5_000 }, lastPrefixTokens: { "google/gemini-3.5-flash": 40_000 }, compactedAt: now - 1_000 };
-	const e = estimateSwitch(p, clock, { key: "google/gemini-3.5-flash", provider: "google", ref: "google/gemini-3.5-flash" }, { key: "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b", provider: "nvidia", ref: "nvidia/nemotron-3.5-lightning" }, 40_000, 100, 100, now);
+	const clock: CacheClock = { lastCallAt: { "nvidia/moonshotai/kimi-k3.1-pro": now - 5_000 }, lastPrefixTokens: { "nvidia/moonshotai/kimi-k3.1-pro": 40_000 }, compactedAt: now - 1_000 };
+	const e = estimateSwitch(p, clock, { key: "nvidia/moonshotai/kimi-k3.1-pro", provider: "nvidia", ref: "moonshotai/kimi-k3.1-pro" }, { key: "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b", provider: "nvidia", ref: "nvidia/nemotron-3.5-lightning" }, 40_000, 100, 100, now);
 	assert.equal(e.cacheWarm, false);
 });
 
