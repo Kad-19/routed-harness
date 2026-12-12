@@ -60,7 +60,7 @@ export default function routedHarness(pi: ExtensionAPI) {
 		writeRecord(sid(), {
 			type: "plugin_loaded", ts: new Date().toISOString(), plugin: "routed-harness", plugin_version: PLUGIN_VERSION,
 			policy_version: policy.version, policy_path: policyPath, engine: engine.name, engine_uses_llm: engine.usesLLM,
-			level, task_id: taskId, routing_enabled: enabled, harbor: !!process.env.ROUTER_HARBOR, pi_model_selected: ctx.model ? `${ctx.model.provider}/${ctx.model.id}` : null,
+			level, task_id: taskId, routing_enabled: enabled, harbor: existsSync("/logs/agent"), cwd: process.cwd(), pi_model_selected: ctx.model ? `${ctx.model.provider}/${ctx.model.id}` : null,
 		});
 		if (!enabled && level === "call") await pinModel(ctx, "ROUTER_OFF at startup");
 	});

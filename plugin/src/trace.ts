@@ -1,12 +1,13 @@
 // Routed harness: JSONL decision records and the end-of-task receipt. Written for this repository.
-import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import type { Policy } from "./policy.ts";
 import { priceOf, usageCost } from "./economics.ts";
 
 export function traceDir(): string {
-	const d = process.env.ROUTER_TRACE_DIR || join(homedir(), ".pi", "router-traces");
+	// Inside a Harbor trial, /logs/agent is downloaded with the run: write there.
+	const d = process.env.ROUTER_TRACE_DIR || (existsSync("/logs/agent") ? "/logs/agent/router" : join(homedir(), ".pi", "router-traces"));
 	mkdirSync(d, { recursive: true });
 	return d;
 }

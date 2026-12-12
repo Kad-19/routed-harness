@@ -13,8 +13,8 @@ if [ -n "${HTTPS_PROXY:-}" ] && [ -n "${PROXY_CA_FILE:-}" ]; then EXTRA+=(--extr
 INCLUDE=()
 while read -r id; do [ -n "$id" ] && INCLUDE+=(-i "swe-rebench/$id"); done < <(sed -nE 's/^[0-9]+\. *([A-Za-z0-9_.-]+):.*/\1/p; t; s/^([A-Za-z0-9_.-]+__[A-Za-z0-9_.-]+)$/\1/p' "$IDS")
 case "$CONFIG" in
-  A)    AGENT=(-a pi -m google/gemini-4-hydrogen --ak max_turns=30 --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}') ;;
-  B)    AGENT=(-a pi -m openrouter/nvidia/nemotron-3-ultra-550b-a55b:free --ak max_turns=${B_MAX_TURNS:-8} --ae 'OPENROUTER_API_KEY=${OPENROUTER_API_KEY}') ;;
+  A)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m google/gemini-4-hydrogen --ak max_turns=30 --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}') ;;
+  B)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m openrouter/nvidia/nemotron-3-ultra-550b-a55b:free --ak max_turns=${B_MAX_TURNS:-8} --ae 'OPENROUTER_API_KEY=${OPENROUTER_API_KEY}') ;;
   Best) AGENT=(-a harbor_adapter.routed_pi:RoutedPi -m router/auto --ak max_turns=30 --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}' --ae 'OPENROUTER_API_KEY=${OPENROUTER_API_KEY}' --ae "ROUTER_ENGINE=${ROUTER_ENGINE:-rules}") ;;
   *) echo "config must be A, B or Best" >&2; exit 2 ;;
 esac
