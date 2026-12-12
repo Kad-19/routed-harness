@@ -1,28 +1,28 @@
 [
   {
     "config": "A",
-    "job": "/home/user/jobs/A-20261212T102415/",
+    "job": "/home/user/jobs/A-20261212T103803/",
     "tasks": 5,
     "passed": 0,
-    "calls": 62,
-    "error_calls": 1,
+    "calls": 129,
+    "error_calls": 2,
     "subtask_calls": 0,
     "tokens": {
-      "input": 226628,
-      "cacheRead": 351703,
+      "input": 559775,
+      "cacheRead": 1520189,
       "cacheWrite": 0,
-      "output": 7861
+      "output": 25377
     },
-    "cache_hit_rate": 0.6081344420409766,
+    "cache_hit_rate": 0.7308727458744478,
     "paid_usd_total": {
       "cached": 0.0,
       "uncached": 0.0,
       "output": 0.0
     },
     "reference_usd_total": {
-      "cached": 0.008792575000000002,
-      "uncached": 0.056657,
-      "output": 0.011791499999999996
+      "cached": 0.038004725,
+      "uncached": 0.13994375000000006,
+      "output": 0.038065499999999995
     },
     "paid_usd_per_passed": {
       "cached": null,
@@ -34,45 +34,63 @@
       "uncached": null,
       "output": null
     },
-    "median_latency_ms_per_call": 1892,
-    "latency_samples": 59,
+    "median_latency_ms_per_call": 1453,
+    "latency_samples": 127,
     "wall_clock_s_per_task": {
-      "median": 157.804451,
-      "mean": 157.804451
+      "median": 147.032027,
+      "mean": 166.3923954
     },
     "switches": 0,
     "rows": [
       {
         "task": "nesquena__hermes-webui-330_interface",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 12,
+        "switches": 0,
+        "wall_s": 73.635297,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/A-20261212T103803/nesquena__hermes-webui-330_inter__vFfYHc2/"
       },
       {
         "task": "pyinfra-dev__pyinfra-1679_interface",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 9,
+        "switches": 0,
+        "wall_s": 58.154177,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/A-20261212T103803/pyinfra-dev__pyinfra-1679_interf__KzCWNy6/"
       },
       {
         "task": "copier-org__copier-2646",
         "reward": "0",
         "passed": false,
-        "calls": 31,
+        "calls": 42,
         "switches": 0,
-        "wall_s": 148.782931,
+        "wall_s": 278.016728,
         "exception": false,
-        "trial_dir": "/home/user/jobs/A-20261212T102415/copier-org__copier-2646__jXxagGc/"
+        "trial_dir": "/home/user/jobs/A-20261212T103803/copier-org__copier-2646__UmgMMom/"
       },
       {
         "task": "olofk__fusesoc-776_interface",
         "reward": "0",
         "passed": false,
-        "calls": 31,
+        "calls": 23,
         "switches": 0,
-        "wall_s": 166.825971,
+        "wall_s": 147.032027,
         "exception": false,
-        "trial_dir": "/home/user/jobs/A-20261212T102415/olofk__fusesoc-776_interface__QQ3S26x/"
+        "trial_dir": "/home/user/jobs/A-20261212T103803/olofk__fusesoc-776_interface__LWnyrF7/"
       },
       {
         "task": "sigma67__ytmusicapi-909_interface",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 43,
+        "switches": 0,
+        "wall_s": 275.123748,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/A-20261212T103803/sigma67__ytmusicapi-909_interfac__C9uAZk2/"
       }
     ]
   },

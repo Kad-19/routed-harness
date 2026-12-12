@@ -1,0 +1,145 @@
+{
+    "schema_version": 1,
+    "id": "e1c23b9e-a193-4fb0-b9d7-85b2b7367183",
+    "task_name": "swe-rebench/olofk__fusesoc-776_interface",
+    "trial_name": "olofk__fusesoc-776_interface__Z8btuG9",
+    "trial_uri": "file:///home/user/jobs/A-20261212T093715/olofk__fusesoc-776_interface__Z8btuG9",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "olofk__fusesoc-776_interface",
+        "ref": "sha256:c64b5018a138b7941daa22bc0b1156ee62fb5d0d6f0ca3ed8581759f5d9007f2"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "62fd9c4efc2c3c01c38d0979f9adb8bede0d9e3dc71062e894c2938b39ad8833",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/olofk__fusesoc-776_interface",
+            "ref": "sha256:c64b5018a138b7941daa22bc0b1156ee62fb5d0d6f0ca3ed8581759f5d9007f2",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "olofk__fusesoc-776_interface__Z8btuG9",
+        "trials_dir": "/home/user/jobs/A-20261212T093715",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_adapter.routed_pi:PinnedPi",
+            "import_path": null,
+            "model_name": "google/gemini-4-hydrogen",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 30,
+                "version": "1.10.0"
+            },
+            "env": {
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/home/user/routed-harness/harbor_adapter/compose-proxy.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "0613df09-5dfb-4f5b-a9bd-4e568118f21b",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.10.0",
+        "model_info": {
+            "name": "google/gemini-4-hydrogen",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1851,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 61,
+        "cost_usd": 0.003234,
+        "model_usage": {
+            "google/gemini-4-hydrogen": {
+                "n_input_tokens": 1851,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 61,
+                "cost_usd": 0.003234
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T09:38:47.552869Z",
+    "finished_at": "2026-12-12T09:40:41.244839Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T09:38:47.557603Z",
+        "finished_at": "2026-12-12T09:39:12.851505Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T09:39:12.851610Z",
+        "finished_at": "2026-12-12T09:39:41.542671Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T09:39:41.543080Z",
+        "finished_at": "2026-12-12T09:40:03.900180Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T09:40:04.287511Z",
+        "finished_at": "2026-12-12T09:40:07.103936Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

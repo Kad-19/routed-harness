@@ -1,0 +1,49 @@
+Traceback (most recent call last):
+  File "/home/user/tools/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/home/user/tools/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "/home/user/tools/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/user/tools/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+    ...<4 lines>...
+    )
+  File "/usr/local/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/user/tools/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1108, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/user/tools/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 808, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment sigma67__ytmusicapi-909_interface. Command: docker compose --project-name sigma67__ytmusicapi-909_interfac__kbe7qvm__env --project-directory /root/.cache/harbor/tasks/packages/swe-rebench/sigma67__ytmusicapi-909_interface/0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988/environment -f /tmp/tmpti6ri0hq/sigma67__ytmusicapi-909_interfac__kbe7QVm__env-docker-compose-resources.json -f /home/user/tools/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /home/user/routed-harness/harbor_adapter/compose-proxy.yaml -f /tmp/tmpl2uynv94/docker-compose-environment.json -f /tmp/tmpslgytsu6/docker-compose-mounts.json build. Return code: 1. Stdout:  Image sigma67__ytmusicapi-909_interfac__kbe7qvm__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 836B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 297B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest
+#3 ERROR: unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface/manifests/latest: 429 Too Many Requests
+------
+ > [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest:
+------
+Dockerfile:1
+
+--------------------
+
+   1 | >>> FROM swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest
+
+   2 |     
+
+   3 |     ENV _JAVA_OPTIONS=""
+
+--------------------
+
+failed to solve: swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest: failed to resolve source metadata for docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest: unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface/manifests/latest: 429 Too Many Requests
+
+. Stderr: None. 
