@@ -1,0 +1,21 @@
+Pi 1.10.0 — 2026-12-12T10:06:50Z — start model google/gemini-3.5-flash-lite
+provider request: ctx.model=google/gemini-3.5-flash-lite payload.model=gemini-3.5-flash-lite
+assistant message answered by google/gemini-3.5-flash-lite stop=toolUse
+setModel(google/gemini-3.8-flash) called after first tool, returned true, at 2026-12-12T10:06:52.131Z
+provider request: ctx.model=google/gemini-3.8-flash payload.model=gemini-3.8-flash
+assistant message answered by google/gemini-3.8-flash stop=error
+{"error":{"message":"{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:bash` , position 2. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n","code":400,"status":"Bad Request"}}
+--- with plugin/src/gemini-compat.ts active ---
+provider request: ctx.model=google/gemini-3.5-flash-lite payload.model=gemini-3.5-flash-lite
+assistant message answered by google/gemini-3.5-flash-lite stop=toolUse
+setModel(google/gemini-3.8-flash) called after first tool, returned true, at 2026-12-12T10:06:54.265Z
+provider request: ctx.model=google/gemini-3.8-flash payload.model=gemini-3.8-flash
+assistant message answered by google/gemini-3.8-flash stop=stop
+done
+
+── routed-harness receipt (policy v1.2.0) ──
+  google/gemini-3.5-flash-lite: 1 calls, 1547 in (0 cached), 92 out, ref $0.0030
+  google/gemini-3.8-flash: 1 calls, 1598 in (0 cached), 1 out, ref $0.0024
+  switches: 0   subtask calls: 0   cache hit rate: 0.0%
+  cost paid: $0.0000   reference cost: $0.0054
+  pinned-to-A cost: $0.0054  (ESTIMATE: the same token counts priced at Mistral Medium (2604, Mistral free plan) (configuration A's model). A real pinned run would take a different path and use different tokens.)

@@ -14,6 +14,7 @@ import { getEngine } from "./engines/index.ts";
 import type { Effort } from "./engines/types.ts";
 import { writeRecord, buildReceipt, receiptText, writeReceipt, type CallRecord } from "./trace.ts";
 import { registerSubtaskTool } from "./subtask.ts";
+import { patchGeminiPayload } from "./gemini-compat.ts";
 
 export const PLUGIN_VERSION = "1.0.0";
 const here = dirname(fileURLToPath(import.meta.url));
@@ -209,6 +210,14 @@ export default function routedHarness(pi: ExtensionAPI) {
 		});
 		writeRecord(sid(), rec);
 		pending = null;
+	});
+
+	// Gemini 3 needs a signature on every earlier function call; Pi drops foreign ones after a switch.
+	pi.on("before_provider_request", (event: any, ctx: any) => {
+		if (!Array.isArray(event?.payload?.contents)) return; // only Gemini payloads carry "contents"
+		const r = patchGeminiPayload(event.payload);
+		if (r.patched && pending) pending.rec.gemini_signature_patch = { function_calls_patched: r.patched };
+		return r.patched ? r.payload : undefined;
 	});
 
 	pi.on("session_compact", async (event: any) => {
