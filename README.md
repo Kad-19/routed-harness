@@ -10,6 +10,10 @@ A Pi plugin that decides, before every LLM call and for each delegated sub-task,
 | Dataset | `swe-rebench/swe-rebench-leaderboard` (Harbor hub), ids in [HELDOUT.md](HELDOUT.md) |
 | Models | tier 1 Nemotron 3.5 Lightning (NVIDIA free API), tier 2 Gemini 3.1 Flash-Lite (Google AI Studio free tier) |
 
+## Result in one paragraph
+
+On the 5 held-out tasks A, B and Best each passed 0 of 5. Best cost $0.2449 at reference prices against A's $0.2160 and B's $0.1258 (all paid $0, free tiers), mainly because a progress signal that ignores shell edits kept it on the strong model ([FAILURES.md](FAILURES.md) F2). Full table: [RESULTS.md](RESULTS.md). Recommendation: [MEMO.md](MEMO.md).
+
 ## Install the plugin into the pinned Pi (one command)
 
 ```bash

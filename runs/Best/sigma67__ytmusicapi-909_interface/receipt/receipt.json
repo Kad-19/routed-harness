@@ -1,0 +1,34 @@
+{
+  "type": "receipt",
+  "session": "01a269fa-bab9-7541-9c6c-0294c2e0c76c",
+  "task_id": null,
+  "engine": "rules",
+  "final": true,
+  "policy_version": "1.4.0",
+  "calls": 61,
+  "subtask_calls": 0,
+  "switches": 1,
+  "model_mix": {
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "calls": 8,
+      "input": 20171,
+      "cacheRead": 40128,
+      "cacheWrite": 0,
+      "output": 1570,
+      "referenceUsd": 0.0016610300000000004
+    },
+    "google/gemini-3.1-flash-lite": {
+      "calls": 53,
+      "input": 215420,
+      "cacheRead": 755504,
+      "cacheWrite": 0,
+      "output": 2012,
+      "referenceUsd": 0.07576060000000001
+    }
+  },
+  "cost_paid_usd": 0,
+  "cost_reference_usd": 0.07742163,
+  "cache_hit_rate": 0.7715421397699624,
+  "pinned_to_A_estimate_usd": 0.08416155000000002,
+  "pinned_to_A_label": "ESTIMATE: the same token counts priced at Gemini 3.1 Flash-Lite (Google AI Studio free tier) (configuration A's model). A real pinned run would take a different path and use different tokens."
+}
