@@ -1,0 +1,197 @@
+[
+  {
+    "config": "A",
+    "job": "/home/user/jobs/A-20261212T100758/",
+    "tasks": 5,
+    "passed": 0,
+    "calls": 0,
+    "error_calls": 0,
+    "subtask_calls": 0,
+    "tokens": {
+      "input": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "paid_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "reference_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "paid_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "reference_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "median_latency_ms_per_call": null,
+    "latency_samples": 0,
+    "wall_clock_s_per_task": {
+      "median": null,
+      "mean": null
+    },
+    "switches": 0,
+    "rows": [
+      {
+        "task": "nesquena__hermes-webui-330_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "pyinfra-dev__pyinfra-1679_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "copier-org__copier-2646",
+        "status": "MISSING"
+      },
+      {
+        "task": "olofk__fusesoc-776_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "sigma67__ytmusicapi-909_interface",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "config": "B",
+    "job": null,
+    "tasks": 5,
+    "passed": 0,
+    "calls": 0,
+    "error_calls": 0,
+    "subtask_calls": 0,
+    "tokens": {
+      "input": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "paid_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "reference_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "paid_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "reference_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "median_latency_ms_per_call": null,
+    "latency_samples": 0,
+    "wall_clock_s_per_task": {
+      "median": null,
+      "mean": null
+    },
+    "switches": 0,
+    "rows": [
+      {
+        "task": "nesquena__hermes-webui-330_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "pyinfra-dev__pyinfra-1679_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "copier-org__copier-2646",
+        "status": "MISSING"
+      },
+      {
+        "task": "olofk__fusesoc-776_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "sigma67__ytmusicapi-909_interface",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "config": "Best",
+    "job": null,
+    "tasks": 5,
+    "passed": 0,
+    "calls": 0,
+    "error_calls": 0,
+    "subtask_calls": 0,
+    "tokens": {
+      "input": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "paid_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "reference_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "paid_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "reference_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "median_latency_ms_per_call": null,
+    "latency_samples": 0,
+    "wall_clock_s_per_task": {
+      "median": null,
+      "mean": null
+    },
+    "switches": 0,
+    "rows": [
+      {
+        "task": "nesquena__hermes-webui-330_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "pyinfra-dev__pyinfra-1679_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "copier-org__copier-2646",
+        "status": "MISSING"
+      },
+      {
+        "task": "olofk__fusesoc-776_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "sigma67__ytmusicapi-909_interface",
+        "status": "MISSING"
+      }
+    ]
+  }
+]
