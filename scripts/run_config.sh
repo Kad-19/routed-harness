@@ -13,9 +13,9 @@ if [ -n "${HTTPS_PROXY:-}" ] && [ -n "${PROXY_CA_FILE:-}" ]; then EXTRA+=(--extr
 INCLUDE=()
 while read -r id; do [ -n "$id" ] && INCLUDE+=(-i "swe-rebench/$id"); done < <(sed -nE 's/^[0-9]+\. *([A-Za-z0-9_.-]+):.*/\1/p; t; s/^([A-Za-z0-9_.-]+__[A-Za-z0-9_.-]+)$/\1/p' "$IDS")
 case "$CONFIG" in
-  A)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m google/gemini-3.1-flash-lite --ak max_turns=30 --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}') ;;
-  B)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m nvidia/nvidia/nemotron-3.5-lightning-30b-a3b --ak max_turns=30 --ae 'NVIDIA_API_KEY=${NVIDIA_API_KEY}') ;;
-  Best) AGENT=(-a harbor_adapter.routed_pi:RoutedPi -m router/auto --ak max_turns=30 --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}' --ae 'NVIDIA_API_KEY=${NVIDIA_API_KEY}' --ae "ROUTER_ENGINE=${ROUTER_ENGINE:-rules}") ;;
+  A)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m google/gemini-3.1-flash-lite --ak max_turns=${MAX_TURNS:-60} --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}') ;;
+  B)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m nvidia/nvidia/nemotron-3.5-lightning-30b-a3b --ak max_turns=${MAX_TURNS:-60} --ae 'NVIDIA_API_KEY=${NVIDIA_API_KEY}') ;;
+  Best) AGENT=(-a harbor_adapter.routed_pi:RoutedPi -m router/auto --ak max_turns=${MAX_TURNS:-60} --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}' --ae 'NVIDIA_API_KEY=${NVIDIA_API_KEY}' --ae "ROUTER_ENGINE=${ROUTER_ENGINE:-rules}") ;;
   *) echo "config must be A, B or Best" >&2; exit 2 ;;
 esac
 cd "$ROOT"

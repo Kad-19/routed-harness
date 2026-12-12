@@ -1,28 +1,28 @@
 [
   {
     "config": "A",
-    "job": "/home/user/jobs/A-20261212T100758/",
+    "job": "/home/user/jobs/A-20261212T102415/",
     "tasks": 5,
     "passed": 0,
-    "calls": 0,
-    "error_calls": 0,
+    "calls": 62,
+    "error_calls": 1,
     "subtask_calls": 0,
     "tokens": {
-      "input": 0,
-      "cacheRead": 0,
+      "input": 226628,
+      "cacheRead": 351703,
       "cacheWrite": 0,
-      "output": 0
+      "output": 7861
     },
-    "cache_hit_rate": null,
+    "cache_hit_rate": 0.6081344420409766,
     "paid_usd_total": {
       "cached": 0.0,
       "uncached": 0.0,
       "output": 0.0
     },
     "reference_usd_total": {
-      "cached": 0.0,
-      "uncached": 0.0,
-      "output": 0.0
+      "cached": 0.008792575000000002,
+      "uncached": 0.056657,
+      "output": 0.011791499999999996
     },
     "paid_usd_per_passed": {
       "cached": null,
@@ -34,11 +34,11 @@
       "uncached": null,
       "output": null
     },
-    "median_latency_ms_per_call": null,
-    "latency_samples": 0,
+    "median_latency_ms_per_call": 1892,
+    "latency_samples": 59,
     "wall_clock_s_per_task": {
-      "median": null,
-      "mean": null
+      "median": 157.804451,
+      "mean": 157.804451
     },
     "switches": 0,
     "rows": [
@@ -52,11 +52,23 @@
       },
       {
         "task": "copier-org__copier-2646",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 31,
+        "switches": 0,
+        "wall_s": 148.782931,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/A-20261212T102415/copier-org__copier-2646__jXxagGc/"
       },
       {
         "task": "olofk__fusesoc-776_interface",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 31,
+        "switches": 0,
+        "wall_s": 166.825971,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/A-20261212T102415/olofk__fusesoc-776_interface__QQ3S26x/"
       },
       {
         "task": "sigma67__ytmusicapi-909_interface",
