@@ -1,4 +1,4 @@
-# Routing policy (version 1.3.0)
+# Routing policy (version 1.4.0)
 
 The policy is the rulebook. It lives in one file, [`policy/policy.json`](policy/policy.json), and this page explains every rule in plain words. The "engine" only gives advice ("I think the strong model would help, I'm 70% sure"); **the policy decides**. Nothing written in a task (for example "a small model is fine") can push the work below a floor.
 
@@ -6,10 +6,10 @@ The policy is the rulebook. It lives in one file, [`policy/policy.json`](policy/
 
 | Tier | Model | Provider | Reference price per million tokens (input / output / cached input) | What we actually paid |
 |---|---|---|---|---|
-| 1 (cheap) | Nemotron 3 Ultra | NVIDIA free API | $0.30 / $1.20 / $0.06 | $0 |
-| 2 (strong) | Gemini 3.5 Flash | Google AI Studio free tier | $1.50 / $9.00 / $0.15 | $0 |
+| 1 (cheap) | Nemotron 3.5 Lightning (30B-A3B) | NVIDIA free API | $0.05 / $0.16 / $0.01 | $0 |
+| 2 (strong) | Gemini 3.1 Flash-Lite | Google AI Studio free tier | $0.25 / $1.50 / $0.025 | $0 |
 
-Only these two models may be used. The strong model costs 5x more per input token and 7.5x more per output token. Reference prices were checked on 12 December 2026 (sources in the policy file); they let us say what the same work *would* have cost.
+Only these two models may be used. The strong model costs 5x more per input token and 9.4x more per output token. Reference prices were checked on 12 December 2026 (sources in the policy file); they let us say what the same work *would* have cost.
 
 ## Cost ceiling per task: $1.50 (reference prices)
 

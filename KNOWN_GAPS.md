@@ -8,10 +8,11 @@ Every gap I know of. Where a gap touches a figure in RESULTS.md, it is also stat
 2. **The model pool changed three times during the day, before the final runs, because of free-tier limits**, all recorded in `policy/policy.json` `change_log`:
    - OpenRouter `:free` allows 50 requests/day per account (the first B run used 45 at 9 calls per task);
    - Gemini 4 Hydrogen's free tier allows 20 requests/day per project (Google's 429 `QuotaFailure`, `quotaValue: "20"`, in `runs/attempts/`);
-   - Mistral's API answered HTTP 402 `billing_no_api_budget_configured` for every model on a new free account.
-   The final pool (Nemotron 3 Ultra on NVIDIA, Gemini 3.5 Flash) is not the pool PREDICTIONS.md names. The policy rules did not change.
+   - Mistral's API answered HTTP 402 `billing_no_api_budget_configured` for every model on a new free account;
+   - Gemini 3.5 Flash returned HTTP 503 "high demand" on about half its calls, each after up to 4.5 minutes.
+   The final pool (Nemotron 3.5 Lightning on NVIDIA, Gemini 3.1 Flash-Lite) is not the pool PREDICTIONS.md names. The policy rules did not change.
 3. **Earlier held-out attempts exist** (A and B under the old pools, all failed on quota). They are kept in `runs/attempts/` and summarised in RESULTS.md; they are not in the main table because they ran a different pool.
-4. **A is "strongest in my pool", not a frontier model.** Gemini 3.5 Flash is the strongest model I could run at $0 with enough quota. Savings against it are not savings against what Copperline actually runs.
+4. **A is "strongest in my pool", not a frontier model.** Gemini 3.1 Flash-Lite is the strongest model I could run at $0 with enough quota and a working endpoint on the day. Savings against it are not savings against what Copperline actually runs.
 5. **Turn cap of 30 for every configuration** (Harbor `max_turns`). Some tasks may need more; the cap is the same for A, B and Best.
 6. **The pacer adds waiting time** (≥5 s between requests, for free-tier per-minute limits) in all three configurations. It inflates wall-clock per task; per-call latency is measured from the moment the request is sent, after the wait.
 7. **Free endpoints are not the reference prices.** We paid $0. Reference costs use published prices (Google's for Gemini; OpenRouter's paid Nemotron route for NVIDIA's free endpoint), checked 12 Dec 2026. NVIDIA's free endpoint may run a different quantisation or serving stack than a paid one.

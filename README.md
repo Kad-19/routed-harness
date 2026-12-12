@@ -8,7 +8,7 @@ A Pi plugin that decides, before every LLM call and for each delegated sub-task,
 | Harbor | **0.28.0** (`pip install harbor==0.28.0`) |
 | Agent adapter | Harbor's built-in `pi` agent, subclassed in [`harbor_adapter/routed_pi.py`](harbor_adapter/routed_pi.py): `PinnedPi` (A, B) and `RoutedPi` (Best) |
 | Dataset | `swe-rebench/swe-rebench-leaderboard` (Harbor hub), ids in [HELDOUT.md](HELDOUT.md) |
-| Models | tier 1 Nemotron 3 Ultra (NVIDIA free API), tier 2 Gemini 3.5 Flash (Google AI Studio free tier) |
+| Models | tier 1 Nemotron 3.5 Lightning (NVIDIA free API), tier 2 Gemini 3.1 Flash-Lite (Google AI Studio free tier) |
 
 ## Install the plugin into the pinned Pi (one command)
 
@@ -22,7 +22,7 @@ export GEMINI_API_KEY=... NVIDIA_API_KEY=...
 pi --model router/auto          # routed
 /route                          # explain the last 5 decisions in plain words
 /route receipt                  # model mix, cost, cache hit rate, pinned-to-A estimate
-/route off                      # back to one pinned model (Gemini 3.5 Flash); /route on to resume
+/route off                      # back to one pinned model (Gemini 3.1 Flash-Lite); /route on to resume
 ```
 Without installing: `pi -e ./plugin --model router/auto`.
 
@@ -31,7 +31,7 @@ Without installing: `pi -e ./plugin --model router/auto`.
 ```bash
 scripts/run_config.sh <A|B|Best> HELDOUT.md jobs/
 ```
-A = Pi pinned to Gemini 3.5 Flash (strongest in the pool), B = Pi pinned to Nemotron 3 Ultra (cheapest), Best = Pi with the plugin and the `rules` engine (`ROUTER_ENGINE=logit` swaps the engine; the policy does not change). All three use the same adapter settings: 30 turns max, the same Pi retry settings, and the same pacer (`harbor_adapter/pacer/`, spaces requests ≥5 s apart for free-tier per-minute limits and logs per-call latency). Behind an HTTPS proxy (as in the container these runs were made in) set `HARBOR="python scripts/harbor_proxied.py"`, `PROXY_CA_FILE=<ca bundle>`: Harbor 0.28.0's registry client ignores `HTTPS_PROXY`, and task containers need the proxy (`harbor_adapter/compose-proxy.yaml`).
+A = Pi pinned to Gemini 3.1 Flash-Lite (strongest in the pool), B = Pi pinned to Nemotron 3.5 Lightning (cheapest), Best = Pi with the plugin and the `rules` engine (`ROUTER_ENGINE=logit` swaps the engine; the policy does not change). All three use the same adapter settings: 30 turns max, the same Pi retry settings, and the same pacer (`harbor_adapter/pacer/`, spaces requests ≥5 s apart for free-tier per-minute limits and logs per-call latency). Behind an HTTPS proxy (as in the container these runs were made in) set `HARBOR="python scripts/harbor_proxied.py"`, `PROXY_CA_FILE=<ca bundle>`: Harbor 0.28.0's registry client ignores `HTTPS_PROXY`, and task containers need the proxy (`harbor_adapter/compose-proxy.yaml`).
 
 Then `python3 scripts/aggregate.py --A jobs/A-... --B jobs/B-... --Best jobs/Best-... --copy` copies the run files into `runs/` and the decision records into `traces/`, and prints the RESULTS table.
 
