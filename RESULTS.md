@@ -45,6 +45,10 @@ Against B, Best cost about twice as much ($0.2449 against $0.1258) and also pass
 
 "Gemini 429" = Google's free-tier limit on input tokens per minute (250,000 for gemini-3.1-flash-lite, in the error text in `runs/<config>/<task>/agent/pi.txt`); Pi did not retry it and the run ended there. It ended 2 A tasks and 2 Best tasks. "Turn cap" = the 60-turn `max_turns`. Every reward is in `runs/<config>/<task>/verifier/reward.txt`.
 
+## A test that failed because of my container, not the agent
+
+In fusesoc-776, A's patch passed 14 of the 15 tests. The one that failed, `test_export`, has to download `https://github.com/bmartini/verilog-arbiter/archive/<sha>.tar.gz` and got `Forbidden` (`runs/A/olofk__fusesoc-776_interface/verifier/test-stdout.txt`). My container's network proxy refused that download, and B and Best fail the same test the same way. In a normal network A might have passed fusesoc. I did not count it as a pass, because the verifier says FAILED. The other four tasks failed on the agents' own code: tests for the new behaviour fail, or in ytmusicapi a name the tests import was never added.
+
 ## What Best's router did (from `traces/`)
 
 - 164 decision records, one per call. 49 calls on tier 1 (Nemotron), 115 on tier 2 (Gemini).
