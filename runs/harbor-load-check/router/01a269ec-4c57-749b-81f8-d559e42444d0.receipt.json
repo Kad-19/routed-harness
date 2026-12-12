@@ -1,0 +1,26 @@
+{
+  "type": "receipt",
+  "session": "01a269ec-4c57-749b-81f8-d559e42444d0",
+  "task_id": null,
+  "engine": "rules",
+  "final": true,
+  "policy_version": "1.4.0",
+  "calls": 4,
+  "subtask_calls": 0,
+  "switches": 0,
+  "model_mix": {
+    "google/gemini-3.1-flash-lite": {
+      "calls": 4,
+      "input": 7326,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "output": 887,
+      "referenceUsd": 0.003162
+    }
+  },
+  "cost_paid_usd": 0,
+  "cost_reference_usd": 0.003162,
+  "cache_hit_rate": 0,
+  "pinned_to_A_estimate_usd": 0.003162,
+  "pinned_to_A_label": "ESTIMATE: the same token counts priced at Gemini 3.1 Flash-Lite (Google AI Studio free tier) (configuration A's model). A real pinned run would take a different path and use different tokens."
+}

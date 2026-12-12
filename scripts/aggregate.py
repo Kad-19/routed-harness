@@ -158,6 +158,7 @@ def summarise(config, job, ids, copy):
                 os.makedirs(os.path.join(ROOT, "traces"), exist_ok=True)
                 with open(os.path.join(ROOT, "traces", f"{tid}.jsonl"), "w") as fo:
                     for x in recs:
+                        x["task_id"] = tid  # the plugin does not know Harbor's task id; filled in here
                         if x.get("type") == "decision":
                             x["outcome"] = {"task_passed": ok, "reward": rew}
                         fo.write(json.dumps(x) + "\n")
