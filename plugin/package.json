@@ -1,0 +1,10 @@
+{
+  "name": "routed-harness",
+  "version": "1.0.0",
+  "description": "Policy-governed, cache-aware model router for the Pi coding agent (TRP2 Week 1)",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "pi": { "extensions": ["./src/index.ts"] },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "1.10.0" }
+}

@@ -1,0 +1,18 @@
+# Only for sandboxes whose egress goes through a local HTTPS proxy (as in the Claude Code cloud
+# container these runs were made in). Gives the task container the host network, the proxy and its CA.
+services:
+  main:
+    network_mode: host
+    environment:
+      HTTPS_PROXY: ${HTTPS_PROXY}
+      https_proxy: ${HTTPS_PROXY}
+      NO_PROXY: localhost,127.0.0.1
+      NODE_EXTRA_CA_CERTS: /etc/ccr-ca.crt
+      SSL_CERT_FILE: /etc/ccr-ca.crt
+      CURL_CA_BUNDLE: /etc/ccr-ca.crt
+      REQUESTS_CA_BUNDLE: /etc/ccr-ca.crt
+      PIP_CERT: /etc/ccr-ca.crt
+      GIT_SSL_CAINFO: /etc/ccr-ca.crt
+      npm_config_cafile: /etc/ccr-ca.crt
+    volumes:
+      - ${PROXY_CA_FILE}:/etc/ccr-ca.crt:ro
