@@ -1,0 +1,147 @@
+{
+    "schema_version": 1,
+    "id": "aa9c6118-76d4-4de3-8129-20b0152f64ff",
+    "task_name": "swe-rebench/pyinfra-dev__pyinfra-1679_interface",
+    "trial_name": "pyinfra-dev__pyinfra-1679_interf__bQHCAPU",
+    "trial_uri": "file:///home/user/jobs/Best-20261212T130446/pyinfra-dev__pyinfra-1679_interf__bQHCAPU",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "pyinfra-dev__pyinfra-1679_interface",
+        "ref": "sha256:dca297528ebd09ef6ba00a5215a28dcc3d4721c93406a7d558ac5e58deefbe98"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "2a4a48d37133860ecbd3d6c907d526b0f308b73a72bfee561407ba170ecf6241",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/pyinfra-dev__pyinfra-1679_interface",
+            "ref": "sha256:dca297528ebd09ef6ba00a5215a28dcc3d4721c93406a7d558ac5e58deefbe98",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "pyinfra-dev__pyinfra-1679_interf__bQHCAPU",
+        "trials_dir": "/home/user/jobs/Best-20261212T130446",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_adapter.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "router/auto",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 60,
+                "version": "1.10.0"
+            },
+            "env": {
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+                "NVIDIA_API_KEY": "${NVIDIA_API_KEY}",
+                "ROUTER_ENGINE": "rules"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/home/user/routed-harness/harbor_adapter/compose-proxy.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "67377a7c-0428-464a-a56f-89961fc010bc",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.10.0",
+        "model_info": {
+            "name": "router/auto",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 68725,
+        "n_cache_tokens": 42240,
+        "n_output_tokens": 2049,
+        "cost_usd": null,
+        "model_usage": {
+            "router/auto": {
+                "n_input_tokens": 68725,
+                "n_cache_tokens": 42240,
+                "n_output_tokens": 2049,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T13:11:36.960226Z",
+    "finished_at": "2026-12-12T13:13:30.476046Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T13:11:36.962682Z",
+        "finished_at": "2026-12-12T13:11:56.078821Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T13:11:56.078859Z",
+        "finished_at": "2026-12-12T13:12:14.879594Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T13:12:14.879853Z",
+        "finished_at": "2026-12-12T13:13:10.784335Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T13:13:11.035449Z",
+        "finished_at": "2026-12-12T13:13:12.111965Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

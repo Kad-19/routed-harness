@@ -1,0 +1,257 @@
+[
+  {
+    "config": "A",
+    "job": null,
+    "tasks": 5,
+    "passed": 0,
+    "calls": 0,
+    "error_calls": 0,
+    "subtask_calls": 0,
+    "tokens": {
+      "input": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "paid_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "reference_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "paid_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "reference_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "median_latency_ms_per_call": null,
+    "latency_samples": 0,
+    "wall_clock_s_per_task": {
+      "median": null,
+      "mean": null
+    },
+    "switches": 0,
+    "rows": [
+      {
+        "task": "nesquena__hermes-webui-330_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "pyinfra-dev__pyinfra-1679_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "copier-org__copier-2646",
+        "status": "MISSING"
+      },
+      {
+        "task": "olofk__fusesoc-776_interface",
+        "status": "MISSING"
+      },
+      {
+        "task": "sigma67__ytmusicapi-909_interface",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "config": "B",
+    "job": "/home/user/jobs/B-20261212T110448",
+    "tasks": 5,
+    "passed": 0,
+    "calls": 268,
+    "error_calls": 1,
+    "subtask_calls": 0,
+    "tokens": {
+      "input": 456710,
+      "cacheRead": 8718336,
+      "cacheWrite": 0,
+      "output": 98863
+    },
+    "cache_hit_rate": 0.9502225928894525,
+    "paid_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "reference_usd_total": {
+      "cached": 0.08718335999999995,
+      "uncached": 0.022835500000000012,
+      "output": 0.01581807999999999
+    },
+    "paid_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "reference_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "median_latency_ms_per_call": 2336,
+    "latency_samples": 265,
+    "wall_clock_s_per_task": {
+      "median": 404.98806,
+      "mean": 434.1364162
+    },
+    "switches": 0,
+    "rows": [
+      {
+        "task": "nesquena__hermes-webui-330_interface",
+        "reward": "0",
+        "passed": false,
+        "calls": 43,
+        "switches": 0,
+        "wall_s": 404.98806,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/B-20261212T110448/nesquena__hermes-webui-330_inter__naj9jTz/"
+      },
+      {
+        "task": "pyinfra-dev__pyinfra-1679_interface",
+        "reward": "0",
+        "passed": false,
+        "calls": 51,
+        "switches": 0,
+        "wall_s": 334.596838,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/B-20261212T110448/pyinfra-dev__pyinfra-1679_interf__QeVZxSq/"
+      },
+      {
+        "task": "copier-org__copier-2646",
+        "reward": "0",
+        "passed": false,
+        "calls": 61,
+        "switches": 0,
+        "wall_s": 464.330903,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/B-20261212T110448/copier-org__copier-2646__7h4rhW5/"
+      },
+      {
+        "task": "olofk__fusesoc-776_interface",
+        "reward": "0",
+        "passed": false,
+        "calls": 52,
+        "switches": 0,
+        "wall_s": 350.029705,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/B-20261212T110448/olofk__fusesoc-776_interface__TSdVVPc/"
+      },
+      {
+        "task": "sigma67__ytmusicapi-909_interface",
+        "reward": "0",
+        "passed": false,
+        "calls": 61,
+        "switches": 0,
+        "wall_s": 616.736575,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/B-20261212T110448/sigma67__ytmusicapi-909_interfac__ZQ3jBfJ/"
+      }
+    ]
+  },
+  {
+    "config": "Best",
+    "job": "/home/user/jobs/Best-20261212T132306",
+    "tasks": 5,
+    "passed": 0,
+    "calls": 258,
+    "error_calls": 77,
+    "subtask_calls": 0,
+    "tokens": {
+      "input": 545072,
+      "cacheRead": 3657280,
+      "cacheWrite": 0,
+      "output": 50121
+    },
+    "cache_hit_rate": 0.8702935879716882,
+    "paid_usd_total": {
+      "cached": 0.0,
+      "uncached": 0.0,
+      "output": 0.0
+    },
+    "reference_usd_total": {
+      "cached": 0.23828288000000006,
+      "uncached": 0.45338319999999993,
+      "output": 0.10753128000000002
+    },
+    "paid_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "reference_usd_per_passed": {
+      "cached": null,
+      "uncached": null,
+      "output": null
+    },
+    "median_latency_ms_per_call": 4397.5,
+    "latency_samples": 180,
+    "wall_clock_s_per_task": {
+      "median": 853.675495,
+      "mean": 905.8791076
+    },
+    "switches": 154,
+    "rows": [
+      {
+        "task": "nesquena__hermes-webui-330_interface",
+        "reward": "0",
+        "passed": false,
+        "calls": 45,
+        "switches": 22,
+        "wall_s": 812.685995,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/Best-20261212T132306/nesquena__hermes-webui-330_inter__DtV5o3z/"
+      },
+      {
+        "task": "pyinfra-dev__pyinfra-1679_interface",
+        "reward": "0",
+        "passed": false,
+        "calls": 61,
+        "switches": 45,
+        "wall_s": 853.675495,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/Best-20261212T132306/pyinfra-dev__pyinfra-1679_interf__nrquH24/"
+      },
+      {
+        "task": "copier-org__copier-2646",
+        "reward": "0",
+        "passed": false,
+        "calls": 60,
+        "switches": 37,
+        "wall_s": 1324.484389,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/Best-20261212T132306/copier-org__copier-2646__W4HazMS/"
+      },
+      {
+        "task": "olofk__fusesoc-776_interface",
+        "reward": "0",
+        "passed": false,
+        "calls": 32,
+        "switches": 13,
+        "wall_s": 460.488073,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/Best-20261212T132306/olofk__fusesoc-776_interface__jNZf3t6/"
+      },
+      {
+        "task": "sigma67__ytmusicapi-909_interface",
+        "reward": "0",
+        "passed": false,
+        "calls": 60,
+        "switches": 37,
+        "wall_s": 1078.061586,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/Best-20261212T132306/sigma67__ytmusicapi-909_interfac__exPLZr3/"
+      }
+    ]
+  }
+]

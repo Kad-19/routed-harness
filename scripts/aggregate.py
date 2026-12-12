@@ -16,7 +16,12 @@ import argparse, glob, json, os, re, shutil, statistics, sys
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-POLICY = json.load(open(os.path.join(ROOT, "policy", "policy.json")))
+# AGG_POLICY: policy file whose prices apply to these runs (earlier pools: policy/history/).
+# AGG_OUT: sub-folder of runs/ and traces/ to write into (one per model pool).
+POLICY = json.load(open(os.environ.get("AGG_POLICY") or os.path.join(ROOT, "policy", "policy.json")))
+OUT = os.environ.get("AGG_OUT", "")
+RUNS = os.path.join(ROOT, "runs", OUT)
+TRACES = os.path.join(ROOT, "traces", OUT)
 REF = POLICY["reference_prices_usd_per_million_tokens"]
 PAID = POLICY["prices_paid_usd_per_million_tokens"]
 
@@ -138,7 +143,7 @@ def summarise(config, job, ids, copy):
         rows.append({"task": tid, "reward": rew, "passed": ok, "calls": len(calls) + len(sub), "switches": sw, "wall_s": wall,
                      "exception": bool(r.get("exception_info")), "trial_dir": d})
         if copy:
-            dst = os.path.join(ROOT, "runs", config, tid)
+            dst = os.path.join(RUNS, config, tid)
             if os.path.exists(dst):
                 shutil.rmtree(dst)
             os.makedirs(dst)
@@ -155,8 +160,8 @@ def summarise(config, job, ids, copy):
                 os.makedirs(os.path.join(dst, "receipt"), exist_ok=True)
                 shutil.copy(s, os.path.join(dst, "receipt", "receipt.json"))
             if config == "Best" and recs:
-                os.makedirs(os.path.join(ROOT, "traces"), exist_ok=True)
-                with open(os.path.join(ROOT, "traces", f"{tid}.jsonl"), "w") as fo:
+                os.makedirs(TRACES, exist_ok=True)
+                with open(os.path.join(TRACES, f"{tid}.jsonl"), "w") as fo:
                     for x in recs:
                         x["task_id"] = tid  # the plugin does not know Harbor's task id; filled in here
                         if x.get("type") == "decision":
@@ -204,8 +209,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     ids = heldout_ids()
     S = [summarise(c, getattr(a, c), ids, a.copy) for c in ("A", "B", "Best")]
-    os.makedirs(os.path.join(ROOT, "runs"), exist_ok=True)
-    json.dump(S, open(os.path.join(ROOT, "runs", "summary.json"), "w"), indent=2, default=str)
+    os.makedirs(RUNS, exist_ok=True)
+    json.dump(S, open(os.path.join(RUNS, "summary.json"), "w"), indent=2, default=str)
     print(table(S))
     print()
     for s in S:
