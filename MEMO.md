@@ -7,39 +7,44 @@
 
 ## Recommendation
 
-**Do not turn routing on by default yet.** On my test it cost more than staying on the strong model and solved nothing more. Keep the plugin installed but switched off (`/route off` or `ROUTER_OFF=1`), fix the two problems below, and re-test on 20 or more of our own tasks before deciding.
+**Do not turn routing on by default yet.** In my tests it never solved a task the strong model alone could not (nothing passed in any setup), and the only time it was cheaper and faster was when the strong model's server was overloaded. Keep the plugin installed but switched off (`/route off` or `ROUTER_OFF=1`), fix the three problems below, and re-test on 20 or more of our own tasks, with our paid models, before deciding.
 
 ## What routing saved and what it cost
 
-I ran the same coding agent (Pi 1.10.0) three ways on five held-out SWE-rebench tasks: pinned to the stronger model (A, Gemini 3.1 Flash-Lite), pinned to the cheaper one (B, Nemotron 3.5 Lightning), and routed by my plugin (Best).
+I ran the same coding agent (Pi 1.10.0) three ways on five held-out SWE-rebench tasks: pinned to a strong model (A), pinned to a cheap one (B), and routed by my plugin (Best). I did it with two strong models, because free-tier limits ruled out the one I wanted.
 
 | | Strong only (A) | Cheap only (B) | Routed (Best) |
 |---|---|---|---|
-| Tasks solved | 0 of 5 | 0 of 5 | 0 of 5 |
+| **Strong = Kimi K3.1 Pro:** tasks solved | 0 of 5 | 0 of 5 | 0 of 5 |
+| Cost at list prices, 5 tasks | $1.25 | $0.13 | $0.80 |
+| Time per task (median) | 50 min | 7 min | 14 min |
+| **Strong = Gemini 3.1 Flash-Lite:** tasks solved | 0 of 5 | 0 of 5 | 0 of 5 |
 | Cost at list prices, 5 tasks | $0.22 | $0.13 | $0.24 |
-| Time per task (median) | 2.5 min | 6.7 min | 3.0 min |
+| Time per task (median) | 2.5 min | 7 min | 3 min |
 
-- **Routing saved nothing.** It cost 13% more than the strong model alone, because it moved to the strong model early and stayed there for 70% of its calls, often at higher reasoning effort. The cause is a signal of mine that does not see file edits made through shell commands, so it kept thinking the agent was stuck.
-- **It cost a little time**: 3.0 against 2.5 minutes per task.
-- **What it did well**: every decision is written down with its reason and its price, and no protected area (payments, billing, auth, security) was ever routed below the strong model. Those rules held in tests; none of the five tasks touched those folders, so they were not tested in a real run.
-- All of this was on free tiers ($0 paid). The free tiers also ended four of the fifteen runs early on rate limits, two of them routed. The router was supposed to fall back to the other model when that happens, and did not get the chance.
-- Five tasks is a small test. A one-task difference would be noise. The result is "no evidence routing helps", not "routing can never help".
+- **With Kimi, routing was 36% cheaper and 3 times faster than the strong model alone.** But Kimi's free server was overloaded: two in three of its calls failed and three tasks ran out of time. The router kept working on the cheap model while Kimi was down. That is a real benefit (it rides out an outage), not proof that routing saves money on a healthy model.
+- **With Flash-Lite, routing cost 13% more** than the strong model alone, because it moved to the strong model early and stayed there.
+- **The cheap model alone was always cheapest**, and it solved as many tasks as anything else: none. These five tasks were too hard for every model I could run for free.
+- Every decision is written down with its reason and its price, and the protected areas (payments, billing, auth, security) can never be routed below the strong model. Those rules held in tests; none of the five tasks touched those folders.
+- Five tasks is a small test. The result is "no evidence routing helps", not "routing can never help".
 
 ## What an engineer sees
 
 - Nothing changes in how they work: they pick the model `router/auto`.
-- `/route` lists the last five decisions with the rule that fired and the price it weighed, for example "#8 switched from Nemotron to Gemini because step_up(no_progress_turns=8) … stay $0.00057 vs switch $0.00784" (model names shortened here). It names the rule rather than explaining it in prose; that is readable for an engineer, less so for a manager.
-- At the end of a session a short receipt shows which models answered, the cost and the cache hit rate. One caution: its "cost if pinned to the strong model" line is an estimate and on my runs it made routing look 15% cheaper when it was 13% dearer. I would remove that line before rollout.
-- The rules are in one readable file (POLICY.md explains it); changing a floor or a threshold needs no code.
+- `/route` lists the last five decisions with the rule that fired and the price it weighed, for example "#8 switched from Nemotron to Kimi because step_up(no_progress_turns=8)". It names rules rather than explaining them, which suits engineers more than managers.
+- A short receipt at the end of a session shows which models answered, the cost and the cache hit rate. Its "cost if pinned to the strong model" line is an estimate, and it overstated the saving both times (66% claimed against 36% real with Kimi). I would remove that line before rollout.
+- The rules are in one readable file (POLICY.md explains it). Changing a threshold needs no code.
 
 ## How to turn it off
 
-- In a session: type `/route off`. The agent returns to the strong model at once; `/route on` resumes.
+- In a session: type `/route off`. The agent goes back to the strong model at once; `/route on` resumes.
 - For everyone: set `"routing_enabled": false` in `policy/policy.json`, or `ROUTER_OFF=1` in the environment.
 - To remove it completely: `pi remove ./plugin` (or start Pi without `--model router/auto`).
 
-## What I would do next (one to two days)
+## What I would fix next (one to two days)
 
-1. Count shell edits as progress, so the router stops stepping up when the agent is working.
-2. Let the router take over when the provider rate-limits and Pi gives up.
-3. Re-run on 20+ Copperline tasks, three runs each, with our real paid models, and decide on those figures.
+1. Count file edits made through shell commands as progress, so the router stops jumping to the strong model when the agent is working.
+2. When one model is down, keep away from it for a while: today it bounced between the two models 154 times in five tasks.
+3. Let the router take over when the provider rate-limits and the agent gives up.
+
+Then re-run on 20+ Copperline tasks, three runs each, with our real paid models, and decide on those figures.

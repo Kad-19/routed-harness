@@ -1,0 +1,127 @@
+{
+    "schema_version": 1,
+    "id": "141a31cd-bd9e-4c89-9d81-6b9669586551",
+    "task_name": "swe-rebench/sigma67__ytmusicapi-909_interface",
+    "trial_name": "sigma67__ytmusicapi-909_interfac__cnKRY7w",
+    "trial_uri": "file:///home/user/jobs/A-20261212T134741/sigma67__ytmusicapi-909_interfac__cnKRY7w",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "sigma67__ytmusicapi-909_interface",
+        "ref": "sha256:0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "30375d64af3679e013b1a8aa5e2862d695bb9db11168fa223ba85e745ee5c5ae",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/sigma67__ytmusicapi-909_interface",
+            "ref": "sha256:0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "sigma67__ytmusicapi-909_interfac__cnKRY7w",
+        "trials_dir": "/home/user/jobs/A-20261212T134741",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_adapter.routed_pi:PinnedPi",
+            "import_path": null,
+            "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 60,
+                "version": "1.10.0"
+            },
+            "env": {
+                "NVIDIA_API_KEY": "${NVIDIA_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/home/user/routed-harness/harbor_adapter/compose-proxy.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "8cf5fc56-c22a-478e-83db-982036d8e167",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.10.0",
+        "model_info": {
+            "name": "nvidia/moonshotai/kimi-k3.1-pro",
+            "provider": null
+        }
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "RuntimeError",
+        "exception_message": "Docker compose command failed for environment sigma67__ytmusicapi-909_interface. Command: docker compose --project-name sigma67__ytmusicapi-909_interfac__cnkry7w__env --project-directory /root/.cache/harbor/tasks/packages/swe-rebench/sigma67__ytmusicapi-909_interface/0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988/environment -f /tmp/tmpe38ti7fq/sigma67__ytmusicapi-909_interfac__cnKRY7w__env-docker-compose-resources.json -f /home/user/tools/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /home/user/routed-harness/harbor_adapter/compose-proxy.yaml -f /tmp/tmpx_xxtsko/docker-compose-environment.json -f /tmp/tmpn110iv93/docker-compose-mounts.json build. Return code: 1. Stdout:  Image sigma67__ytmusicapi-909_interfac__cnkry7w__env-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 836B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 297B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest\n#3 ERROR: unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface/manifests/latest: 429 Too Many Requests\n------\n > [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest:\n------\nDockerfile:1\n\n--------------------\n\n   1 | >>> FROM swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest\n\n   2 |     \n\n   3 |     ENV _JAVA_OPTIONS=\"\"\n\n--------------------\n\nfailed to solve: swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest: failed to resolve source metadata for docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest: unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface/manifests/latest: 429 Too Many Requests\n\n. Stderr: None. ",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/user/tools/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 614, in run\n    await self._prepare()\n  File \"/home/user/tools/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 657, in _prepare\n    await self._setup_agent_environment()\n  File \"/home/user/tools/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 1895, in _setup_agent_environment\n    await self._start_agent_environment()\n  File \"/home/user/tools/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 1901, in _start_agent_environment\n    await asyncio.wait_for(\n    ...<4 lines>...\n    )\n  File \"/usr/local/lib/python3.13/asyncio/tasks.py\", line 514, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/user/tools/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker.py\", line 1108, in start\n    await self._run_docker_compose_command([\"build\"])\n  File \"/home/user/tools/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker.py\", line 808, in _run_docker_compose_command\n    raise RuntimeError(\n    ...<5 lines>...\n    )\nRuntimeError: Docker compose command failed for environment sigma67__ytmusicapi-909_interface. Command: docker compose --project-name sigma67__ytmusicapi-909_interfac__cnkry7w__env --project-directory /root/.cache/harbor/tasks/packages/swe-rebench/sigma67__ytmusicapi-909_interface/0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988/environment -f /tmp/tmpe38ti7fq/sigma67__ytmusicapi-909_interfac__cnKRY7w__env-docker-compose-resources.json -f /home/user/tools/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /home/user/routed-harness/harbor_adapter/compose-proxy.yaml -f /tmp/tmpx_xxtsko/docker-compose-environment.json -f /tmp/tmpn110iv93/docker-compose-mounts.json build. Return code: 1. Stdout:  Image sigma67__ytmusicapi-909_interfac__cnkry7w__env-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 836B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 297B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest\n#3 ERROR: unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface/manifests/latest: 429 Too Many Requests\n------\n > [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest:\n------\nDockerfile:1\n\n--------------------\n\n   1 | >>> FROM swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest\n\n   2 |     \n\n   3 |     ENV _JAVA_OPTIONS=\"\"\n\n--------------------\n\nfailed to solve: swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest: failed to resolve source metadata for docker.io/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface:latest: unexpected status from HEAD request to https://registry-1.docker.io/v2/swerebench/sweb.eval.x86_64.sigma67_1776_ytmusicapi-909_interface/manifests/latest: 429 Too Many Requests\n\n. Stderr: None. \n",
+        "occurred_at": "2026-12-12T15:44:53.410301Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-12T15:44:52.253438Z",
+    "finished_at": "2026-12-12T15:44:53.643138Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T15:44:52.256139Z",
+        "finished_at": "2026-12-12T15:44:53.408970Z"
+    },
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}

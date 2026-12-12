@@ -1,28 +1,28 @@
 [
   {
     "config": "A",
-    "job": null,
+    "job": "/home/user/jobs/A-20261212T134741",
     "tasks": 5,
     "passed": 0,
-    "calls": 0,
-    "error_calls": 0,
+    "calls": 224,
+    "error_calls": 146,
     "subtask_calls": 0,
     "tokens": {
-      "input": 0,
-      "cacheRead": 0,
+      "input": 355141,
+      "cacheRead": 1426304,
       "cacheWrite": 0,
-      "output": 0
+      "output": 25382
     },
-    "cache_hit_rate": null,
+    "cache_hit_rate": 0.8006444206809641,
     "paid_usd_total": {
       "cached": 0.0,
       "uncached": 0.0,
       "output": 0.0
     },
     "reference_usd_total": {
-      "cached": 0.0,
-      "uncached": 0.0,
-      "output": 0.0
+      "cached": 0.2852608,
+      "uncached": 0.7102820000000001,
+      "output": 0.25381999999999993
     },
     "paid_usd_per_passed": {
       "cached": null,
@@ -34,33 +34,63 @@
       "uncached": null,
       "output": null
     },
-    "median_latency_ms_per_call": null,
-    "latency_samples": 0,
+    "median_latency_ms_per_call": 32479.5,
+    "latency_samples": 78,
     "wall_clock_s_per_task": {
-      "median": null,
-      "mean": null
+      "median": 3000.004463,
+      "mean": 2575.1028444
     },
     "switches": 0,
     "rows": [
       {
         "task": "nesquena__hermes-webui-330_interface",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 57,
+        "switches": 0,
+        "wall_s": 3000.004463,
+        "exception": true,
+        "trial_dir": "/home/user/jobs/A-20261212T134741/nesquena__hermes-webui-330_inter__fPdy7QF/"
       },
       {
         "task": "pyinfra-dev__pyinfra-1679_interface",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 28,
+        "switches": 0,
+        "wall_s": 1627.100646,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/A-20261212T134741/pyinfra-dev__pyinfra-1679_interf__h5Ccgc7/"
       },
       {
         "task": "copier-org__copier-2646",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 40,
+        "switches": 0,
+        "wall_s": 3000.006697,
+        "exception": true,
+        "trial_dir": "/home/user/jobs/A-20261212T134741/copier-org__copier-2646__x48AU3g/"
       },
       {
         "task": "olofk__fusesoc-776_interface",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 46,
+        "switches": 0,
+        "wall_s": 2248.397164,
+        "exception": false,
+        "trial_dir": "/home/user/jobs/A-20261212T134741/olofk__fusesoc-776_interface__BjQuN6G/"
       },
       {
         "task": "sigma67__ytmusicapi-909_interface",
-        "status": "MISSING"
+        "reward": "0",
+        "passed": false,
+        "calls": 53,
+        "switches": 0,
+        "wall_s": 3000.005252,
+        "exception": true,
+        "trial_dir": "/home/user/jobs/A-20261212T134741/sigma67__ytmusicapi-909_interfac__gZWek9V/"
       }
     ]
   },
