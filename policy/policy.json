@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Copperline routing policy for the Pi routed harness. POLICY.md explains every field in plain words.",
   "routing_enabled": true,
   "engine": "rules",
@@ -8,44 +8,44 @@
   "tiers": {
     "1": {
       "provider": "nvidia",
-      "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "label": "Nemotron 3 Ultra (NVIDIA NIM free API)",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "label": "Nemotron 3.5 Lightning 30B-A3B (NVIDIA NIM free API)",
       "default_effort": "medium",
-      "reference_price_model": "nvidia/nemotron-3-ultra-550b-a55b"
+      "reference_price_model": "nvidia/nemotron-3.5-lightning"
     },
     "2": {
       "provider": "google",
-      "model": "gemini-3.5-flash",
-      "label": "Gemini 3.5 Flash (Google AI Studio free tier)",
+      "model": "gemini-3.1-flash-lite",
+      "label": "Gemini 3.1 Flash-Lite (Google AI Studio free tier)",
       "default_effort": "medium",
-      "reference_price_model": "google/gemini-3.5-flash"
+      "reference_price_model": "google/gemini-3.1-flash-lite"
     }
   },
   "pinned_model_tier": 2,
   "reference_prices_usd_per_million_tokens": {
-    "nvidia/nemotron-3-ultra-550b-a55b": {
-      "input": 0.3,
-      "output": 1.2,
-      "cache_read": 0.06,
-      "cache_write": 0.3
+    "nvidia/nemotron-3.5-lightning": {
+      "input": 0.05,
+      "output": 0.16,
+      "cache_read": 0.01,
+      "cache_write": 0.05
     },
-    "google/gemini-3.5-flash": {
-      "input": 1.5,
-      "output": 9.0,
-      "cache_read": 0.15,
-      "cache_write": 1.5
+    "google/gemini-3.1-flash-lite": {
+      "input": 0.25,
+      "output": 1.5,
+      "cache_read": 0.025,
+      "cache_write": 0.25
     },
     "prices_checked_on": "2026-12-12",
-    "prices_source": "Pi 1.10.0 model catalog: google.json (Google's published Gemini 3.5 Flash price) and openrouter.json (OpenRouter's paid Nemotron 3 Ultra route, used as the reference for NVIDIA's free endpoint, which Pi lists at $0). cache_write equals input: no write premium for implicit caching. Price gap tier2/tier1: input 5x, output 7.5x."
+    "prices_source": "Pi 1.10.0 model catalog: google.json (Google's published Gemini 3.1 Flash-Lite price) and openrouter.json (OpenRouter's paid nvidia/nemotron-3.5-lightning route, used as the reference for NVIDIA's free endpoint, which Pi lists at $0). cache_write equals input: no write premium for implicit caching. Price gap tier2/tier1: input 5x, output 9.4x."
   },
   "prices_paid_usd_per_million_tokens": {
-    "nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
       "input": 0,
       "output": 0,
       "cache_read": 0,
       "cache_write": 0
     },
-    "google/gemini-3.5-flash": {
+    "google/gemini-3.1-flash-lite": {
       "input": 0,
       "output": 0,
       "cache_read": 0,
@@ -111,6 +111,7 @@
     "1.0.0 (2026-12-12 09:28 UTC): tier 1 Nemotron 3 Ultra via OpenRouter :free.",
     "1.1.0 (2026-12-12 09:45 UTC): tier 1 changed to Mistral Small because the OpenRouter free tier allows 50 requests/day per account (first B run used 45 at 9 calls/task). No rule changed.",
     "1.2.0 (2026-12-12 09:55 UTC): Gemini 4 Hydrogen's free tier allows 20 requests/day per project (seen in a 429 QuotaFailure, quotaValue 20), so the strong tier became Mistral Medium and the cheap tier Gemini 3.1 Flash-Lite. No rule changed.",
-    "1.3.0 (2026-12-12 10:10 UTC): Mistral keys need a paid subscription (HTTP 402 'billing_no_api_budget_configured'), so tier 1 is Nemotron 3 Ultra on NVIDIA's free API and tier 2 Gemini 3.5 Flash. No rule changed."
+    "1.3.0 (2026-12-12 10:10 UTC): Mistral keys need a paid subscription (HTTP 402 'billing_no_api_budget_configured'), so tier 1 is Nemotron 3 Ultra on NVIDIA's free API and tier 2 Gemini 3.5 Flash. No rule changed.",
+    "1.4.0 (2026-12-12 10:35 UTC): Gemini 3.5 Flash returned HTTP 503 'high demand' on about half its calls, each after up to 4.5 minutes (runs/attempts), so tier 2 is Gemini 3.1 Flash-Lite and tier 1 Nemotron 3.5 Lightning on NVIDIA's free API (keeps a 5x/9.4x price gap). No rule changed."
   ]
 }
