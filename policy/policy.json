@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Copperline routing policy for the Pi routed harness. POLICY.md explains every field in plain words.",
   "routing_enabled": true,
   "engine": "rules",
@@ -7,40 +7,74 @@
   "default_tier": 1,
   "tiers": {
     "1": {
-      "provider": "openrouter",
-      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "label": "Nemotron 3 Ultra (OpenRouter, free endpoint)",
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "label": "Gemini 3.1 Flash-Lite (Google AI Studio free tier)",
       "default_effort": "medium",
-      "reference_price_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b"
+      "reference_price_model": "google/gemini-3.1-flash-lite"
     },
     "2": {
-      "provider": "google",
-      "model": "gemini-4-hydrogen",
-      "label": "Gemini 4 Hydrogen (Google AI Studio)",
+      "provider": "mistral",
+      "model": "mistral-medium-2604",
+      "label": "Mistral Medium (2604, Mistral free plan)",
       "default_effort": "medium",
-      "reference_price_model": "google/gemini-4-hydrogen"
+      "reference_price_model": "mistral/mistral-medium-2604"
     }
   },
   "pinned_model_tier": 2,
   "reference_prices_usd_per_million_tokens": {
-    "openrouter/nvidia/nemotron-3-ultra-550b-a55b": { "input": 0.30, "output": 1.20, "cache_read": 0.06, "cache_write": 0.30 },
-    "google/gemini-4-hydrogen": { "input": 1.50, "output": 7.50, "cache_read": 0.075, "cache_write": 1.50 },
+    "google/gemini-3.1-flash-lite": {
+      "input": 0.25,
+      "output": 1.5,
+      "cache_read": 0.025,
+      "cache_write": 0.25
+    },
+    "mistral/mistral-medium-2604": {
+      "input": 1.5,
+      "output": 7.5,
+      "cache_read": 0.15,
+      "cache_write": 1.5
+    },
     "prices_checked_on": "2026-12-12",
-    "prices_source": "Pi 1.10.0 model catalog (pi-ai providers/data), which mirrors OpenRouter's and Google's published price sheets. Paid Nemotron route used as the reference for the :free route. cache_write equals input because neither provider charges a write premium for implicit caching."
+    "prices_source": "Pi 1.10.0 model catalog (pi-ai providers/data/google.json, mistral.json), which mirrors Google's and Mistral's published price sheets. cache_write equals input because neither provider charges a write premium for implicit caching. Price gap tier2/tier1: input 6x, output 5x."
   },
   "prices_paid_usd_per_million_tokens": {
-    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 },
-    "google/gemini-4-hydrogen": { "input": 0, "output": 0, "cache_read": 0, "cache_write": 0 }
+    "google/gemini-3.1-flash-lite": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    },
+    "mistral/mistral-medium-2604": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    }
   },
   "cache_lifetime_seconds": {
     "google": 300,
-    "openrouter": 300
+    "mistral": 300
   },
-  "cost_ceiling_usd_per_task": 1.50,
+  "cost_ceiling_usd_per_task": 1.5,
   "latency_target_ms_per_call": 45000,
   "floors": [
-    { "name": "payments", "path_prefixes": ["payments/", "billing/"], "min_tier": 2 },
-    { "name": "auth", "path_prefixes": ["auth/", "security/"], "min_tier": 2 }
+    {
+      "name": "payments",
+      "path_prefixes": [
+        "payments/",
+        "billing/"
+      ],
+      "min_tier": 2
+    },
+    {
+      "name": "auth",
+      "path_prefixes": [
+        "auth/",
+        "security/"
+      ],
+      "min_tier": 2
+    }
   ],
   "step_up": {
     "window_turns": 6,
@@ -60,7 +94,10 @@
     "max_warm_switch_penalty_ratio": 3.0
   },
   "failover": {
-    "on_status": [429, 503],
+    "on_status": [
+      429,
+      503
+    ],
     "recheck_floor": true,
     "cooldown_seconds": 900
   },
@@ -69,5 +106,10 @@
     "tier": 1,
     "max_per_task": 3,
     "timeout_seconds": 600
-  }
+  },
+  "change_log": [
+    "1.0.0 (2026-12-12 09:28 UTC): tier 1 Nemotron 3 Ultra via OpenRouter :free.",
+    "1.1.0 (2026-12-12 09:45 UTC): tier 1 changed to Mistral Small because the OpenRouter free tier allows 50 requests/day per account (first B run used 45 at 9 calls/task). No rule changed.",
+    "1.2.0 (2026-12-12 09:55 UTC): Gemini 4 Hydrogen's free tier allows 20 requests/day per project (seen in a 429 QuotaFailure, quotaValue 20), so the strong tier became Mistral Medium and the cheap tier Gemini 3.1 Flash-Lite. No rule changed."
+  ]
 }

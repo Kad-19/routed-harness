@@ -2,7 +2,7 @@
 # Run one configuration (A, B or Best) through Harbor on a list of task ids.
 # Usage: scripts/run_config.sh <A|B|Best> <ids-file> [jobs-dir]
 #   ids-file: one SWE-rebench task id per line (HELDOUT.md works: ids are read from "N. <id>:" lines)
-# Needs: GEMINI_API_KEY and/or OPENROUTER_API_KEY in the environment, Docker, harbor==0.28.0.
+# Needs: GEMINI_API_KEY and/or MISTRAL_API_KEY in the environment, Docker, harbor==0.28.0.
 set -euo pipefail
 CONFIG=$1; IDS=$2; JOBS=${3:-jobs}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -13,9 +13,9 @@ if [ -n "${HTTPS_PROXY:-}" ] && [ -n "${PROXY_CA_FILE:-}" ]; then EXTRA+=(--extr
 INCLUDE=()
 while read -r id; do [ -n "$id" ] && INCLUDE+=(-i "swe-rebench/$id"); done < <(sed -nE 's/^[0-9]+\. *([A-Za-z0-9_.-]+):.*/\1/p; t; s/^([A-Za-z0-9_.-]+__[A-Za-z0-9_.-]+)$/\1/p' "$IDS")
 case "$CONFIG" in
-  A)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m google/gemini-4-hydrogen --ak max_turns=30 --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}') ;;
-  B)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m openrouter/nvidia/nemotron-3-ultra-550b-a55b:free --ak max_turns=${B_MAX_TURNS:-8} --ae 'OPENROUTER_API_KEY=${OPENROUTER_API_KEY}') ;;
-  Best) AGENT=(-a harbor_adapter.routed_pi:RoutedPi -m router/auto --ak max_turns=30 --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}' --ae 'OPENROUTER_API_KEY=${OPENROUTER_API_KEY}' --ae "ROUTER_ENGINE=${ROUTER_ENGINE:-rules}") ;;
+  A)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m mistral/mistral-medium-2604 --ak max_turns=30 --ae 'MISTRAL_API_KEY=${MISTRAL_API_KEY}') ;;
+  B)    AGENT=(-a harbor_adapter.routed_pi:PinnedPi -m google/gemini-3.1-flash-lite --ak max_turns=30 --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}') ;;
+  Best) AGENT=(-a harbor_adapter.routed_pi:RoutedPi -m router/auto --ak max_turns=30 --ae 'GEMINI_API_KEY=${GEMINI_API_KEY}' --ae 'MISTRAL_API_KEY=${MISTRAL_API_KEY}' --ae "ROUTER_ENGINE=${ROUTER_ENGINE:-rules}") ;;
   *) echo "config must be A, B or Best" >&2; exit 2 ;;
 esac
 cd "$ROOT"
